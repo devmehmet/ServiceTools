@@ -38,7 +38,7 @@ cases:
       path: //CurrencyNameResult
       op: ne
       value: ''
-- name: Capital of Türkiye (always PROD)
+- name: Capital of Türkiye
   service: CountryInfoServiceSoapBinding
   operation: CapitalCity
   request: Capital city
@@ -62,7 +62,7 @@ cases:
       path: //AddResult
       op: eq
       value: '42'
-- name: Divide by zero returns a SOAP Fault
+- name: Divide by zero → Fault
   service: CalculatorSoap
   operation: Divide
   request: Divide by zero
