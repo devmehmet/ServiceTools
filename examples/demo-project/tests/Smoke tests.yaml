@@ -1,0 +1,81 @@
+name: Smoke tests
+description: Checks both services. Run it in TEST or PROD.
+cases:
+- name: Country details
+  service: CountryInfoServiceSoapBinding
+  operation: FullCountryInfo
+  request: Country details
+  assert:
+    type: all
+    items:
+    - type: status
+      op: eq
+      value: '200'
+    - type: fault
+      expected: false
+    - type: element
+      path: FullCountryInfoResponse/FullCountryInfoResult/sISOCode
+      op: eq
+      value: ${countryCode}
+    - type: element
+      path: FullCountryInfoResponse/FullCountryInfoResult/sCapitalCity
+      op: exists
+      value: ''
+    - type: time
+      op: lt
+      ms: 5000
+- name: Currency name
+  service: CountryInfoServiceSoapBinding
+  operation: CurrencyName
+  request: Currency of the country
+  assert:
+    type: all
+    items:
+    - type: status
+      op: eq
+      value: '200'
+    - type: element
+      path: CurrencyNameResponse/CurrencyNameResult
+      op: ne
+      value: ''
+- name: Capital of Türkiye (always PROD)
+  service: CountryInfoServiceSoapBinding
+  operation: CapitalCity
+  request: Capital city
+  environment: PROD
+  assert:
+    type: element
+    path: CapitalCityResponse/CapitalCityResult
+    op: eq
+    value: Ankara
+- name: 12 + 30 = 42
+  service: CalculatorSoap
+  operation: Add
+  request: Add a and b
+  assert:
+    type: all
+    items:
+    - type: status
+      op: eq
+      value: '200'
+    - type: element
+      path: AddResponse/AddResult
+      op: eq
+      value: '42'
+- name: Divide by zero returns a SOAP Fault
+  service: CalculatorSoap
+  operation: Divide
+  request: Divide by zero
+  assert:
+    type: all
+    items:
+    - type: fault
+      expected: true
+    - type: any
+      items:
+      - type: status
+        op: eq
+        value: '500'
+      - type: status
+        op: eq
+        value: '200'

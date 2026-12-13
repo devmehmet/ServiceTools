@@ -40,10 +40,11 @@ jobs:
             files="$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename')" || files=""
           fi
           printf '%s\n' "$files"
-          # Documentation: Markdown files, issue templates and the license. Anything else,
+          # Documentation: Markdown files, issue templates, the license, docs/ (images) and
+          # examples/ (sample projects, not built or tested). Anything else,
           # or a list that could not be read, runs everything.
           code=true
-          if [ -n "$files" ] && ! grep -qvE '\.md$|^\.github/ISSUE_TEMPLATE/|^LICENSE$' <<<"$files"; then
+          if [ -n "$files" ] && ! grep -qvE '\.md$|^\.github/ISSUE_TEMPLATE/|^LICENSE$|^docs/|^examples/' <<<"$files"; then
             code=false
           fi
           echo "code=$code" | tee -a "$GITHUB_OUTPUT"

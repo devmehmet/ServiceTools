@@ -78,6 +78,21 @@ Every release includes a `SHA256SUMS` file to verify the downloads.
 
 The in-app guide (`F1`) covers every feature in detail.
 
+### Try the demo project
+
+[`examples/demo-project`](examples/demo-project) is a ready-made project for two
+public SOAP services: country information and a calculator. Download or clone
+the repository, choose **Open project** and select that folder. It shows:
+
+- two environments, **TEST** and **PROD**, with different `${countryCode}` values
+- values taken from one response and used in the next request
+  (`Country details` → `Currency of the country`, `Add a and b` → `Double the sum`)
+- a request with a different body for PROD (`Capital city`)
+- a **Smoke tests** suite with AND/OR conditions, an expected SOAP Fault and a
+  case that always runs in PROD
+
+The services belong to third parties and may sometimes be slow or unavailable.
+
 ## Project format
 
 A project is an ordinary folder. Everything except local secrets and UI state

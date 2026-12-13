@@ -1,0 +1,3 @@
+root: http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL
+files:
+  http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso?WSDL: CountryInfoService.wso.wsdl

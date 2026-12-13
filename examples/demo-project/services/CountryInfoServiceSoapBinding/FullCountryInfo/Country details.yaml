@@ -1,0 +1,7 @@
+extract:
+- variable: capital
+  from: element
+  path: FullCountryInfoResponse/FullCountryInfoResult/sCapitalCity
+- variable: currencyCode
+  from: element
+  path: FullCountryInfoResponse/FullCountryInfoResult/sCurrencyISOCode

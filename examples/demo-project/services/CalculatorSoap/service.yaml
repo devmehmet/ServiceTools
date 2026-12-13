@@ -1,0 +1,16 @@
+name: CalculatorSoap
+namespace: http://tempuri.org/
+binding: CalculatorSoap
+soap_version: '1.1'
+definition: calculator
+endpoints:
+- http://www.dneonline.com/calculator.asmx
+operations:
+- name: Add
+  soap_action: http://tempuri.org/Add
+- name: Subtract
+  soap_action: http://tempuri.org/Subtract
+- name: Multiply
+  soap_action: http://tempuri.org/Multiply
+- name: Divide
+  soap_action: http://tempuri.org/Divide
