@@ -2691,7 +2691,7 @@ dependencies = [
 name = "project-store"
 version = "1.0.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "regex",
  "roxmltree",
  "serde",
@@ -3325,7 +3325,7 @@ dependencies = [
 name = "servicetools"
 version = "1.0.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "project-store",
  "reqwest 0.12.28",
  "roxmltree",
@@ -3416,7 +3416,7 @@ checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 name = "soap-core"
 version = "1.0.0"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "getrandom 0.2.17",
  "roxmltree",
  "serde",
