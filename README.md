@@ -15,6 +15,8 @@ Available in English and Turkish.
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#download)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+![ServiceTools: a request in the PROD environment, its response and the values taken from it](docs/images/main.png)
+
 ---
 
 ## Features
@@ -47,6 +49,8 @@ Available in English and Turkish.
   assertions).
 - **IDE-like UI:** compact layout, tabs that can be pinned and reordered,
   back/forward navigation, favorites, light and dark themes, keyboard shortcuts.
+
+![A test suite: every case passed, with its conditions and the values they got](docs/images/tests.png)
 
 ## Download
 
