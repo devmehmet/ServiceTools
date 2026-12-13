@@ -13,6 +13,7 @@
     "check": "npm run check:ui && npm run check:rust",
     "check:ui": "npm --prefix ui run build && npm --prefix ui test",
     "check:rust": "cargo fmt --all --check && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo test --workspace --locked",
+    "check:deps": "cargo deny check && npm audit --omit=dev && npm --prefix ui audit --omit=dev",
     "fmt": "cargo fmt --all"
   },
   "devDependencies": {
