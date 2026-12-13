@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:m="http://example.com/orders/messages"
+                  xmlns:svc="http://example.com/orders/service"
+                  xmlns:ord="http://example.com/orders/types"
+                  targetNamespace="http://example.com/orders/messages">
+  <wsdl:types>
+    <xs:schema targetNamespace="http://example.com/orders/messages/wrapper">
+      <xs:import namespace="http://example.com/orders/types" schemaLocation="xsd/orders.xsd"/>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="CreateOrderRequest">
+    <wsdl:part name="auth" element="ord:AuthHeader"/>
+    <wsdl:part name="body" element="ord:CreateOrder"/>
+  </wsdl:message>
+  <wsdl:message name="CreateOrderResponse">
+    <wsdl:part name="body" element="ord:CreateOrderResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="OrderPortType">
+    <wsdl:operation name="CreateOrder">
+      <wsdl:input message="m:CreateOrderRequest"/>
+      <wsdl:output message="m:CreateOrderResponse"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

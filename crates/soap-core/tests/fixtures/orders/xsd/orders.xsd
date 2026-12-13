@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:ord="http://example.com/orders/types"
+           targetNamespace="http://example.com/orders/types"
+           elementFormDefault="qualified">
+  <!-- chameleon include: common.xsd has no targetNamespace -->
+  <xs:include schemaLocation="common.xsd"/>
+
+  <xs:element name="AuthHeader">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="token" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="Priority">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LOW"/>
+      <xs:enumeration value="HIGH"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Party">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="address" type="ord:Address" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="Customer">
+    <xs:complexContent>
+      <xs:extension base="ord:Party">
+        <xs:sequence>
+          <xs:element name="vip" type="xs:boolean" default="false"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="Item">
+    <xs:sequence>
+      <xs:element name="sku" type="xs:string"/>
+      <xs:element name="quantity" type="xs:int"/>
+      <xs:element name="price" type="ord:Money"/>
+      <xs:element name="children" type="ord:Item" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Money">
+    <xs:simpleContent>
+      <xs:extension base="xs:decimal">
+        <xs:attribute name="currency" type="ord:Currency" default="EUR"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:element name="CreateOrder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="customer" type="ord:Customer"/>
+        <xs:element name="priority" type="ord:Priority"/>
+        <xs:choice>
+          <xs:element name="pickup" type="xs:string"/>
+          <xs:element name="delivery" type="ord:Address"/>
+        </xs:choice>
+        <xs:element name="item" type="ord:Item" maxOccurs="unbounded"/>
+        <xs:element ref="ord:note" minOccurs="0"/>
+        <xs:any minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="note" type="xs:string"/>
+
+  <xs:element name="CreateOrderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="orderId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

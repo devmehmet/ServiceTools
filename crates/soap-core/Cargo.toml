@@ -1,0 +1,17 @@
+[package]
+name = "soap-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+roxmltree.workspace = true
+xmlparser.workspace = true
+url.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+sha1.workspace = true
+base64.workspace = true
+getrandom.workspace = true

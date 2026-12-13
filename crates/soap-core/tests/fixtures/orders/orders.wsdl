@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://example.com/orders/service"
+             xmlns:ord="http://example.com/orders/types"
+             targetNamespace="http://example.com/orders/service">
+  <import namespace="http://example.com/orders/messages" location="messages.wsdl"/>
+  <binding name="OrderBinding" type="m:OrderPortType" xmlns:m="http://example.com/orders/messages">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CreateOrder">
+      <soap:operation soapAction="urn:CreateOrder"/>
+      <input>
+        <soap:header message="m:CreateOrderRequest" part="auth" use="literal"/>
+        <soap:body parts="body" use="literal"/>
+      </input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+  <service name="OrderService">
+    <port name="OrderPort" binding="tns:OrderBinding">
+      <soap:address location="https://orders.example.com/ws"/>
+    </port>
+  </service>
+</definitions>
