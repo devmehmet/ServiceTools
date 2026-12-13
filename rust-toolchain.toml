@@ -1,0 +1,5 @@
+# The Rust toolchain used locally and in CI. rustup installs it automatically.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"
