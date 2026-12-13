@@ -13,6 +13,41 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Changes that only touch documentation skip the build and the dependency checks.
+  # Those jobs still run and pass (their steps are skipped), so the required checks
+  # report: a skipped matrix job would report under an unexpanded name instead.
+  changes:
+    name: Changes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          files=""
+          if [ "$EVENT" = pull_request ]; then
+            files="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].filename')" || files=""
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
+            files="$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename')" || files=""
+          fi
+          printf '%s\n' "$files"
+          # Documentation: Markdown files, issue templates and the license. Anything else,
+          # or a list that could not be read, runs everything.
+          code=true
+          if [ -n "$files" ] && ! grep -qvE '\.md$|^\.github/ISSUE_TEMPLATE/|^LICENSE$' <<<"$files"; then
+            code=false
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   pr-title:
     name: PR title
     if: github.event_name == 'pull_request'
@@ -40,19 +75,27 @@ jobs:
 
   check:
     name: Check (${{ matrix.os }})
+    needs: changes
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-22.04, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
     steps:
+      - name: Documentation only, nothing to build
+        if: env.CODE != 'true'
+        run: echo "Only documentation changed."
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CODE == 'true'
         with:
           persist-credentials: false
 
       - name: Linux system packages
-        if: runner.os == 'Linux'
+        if: env.CODE == 'true' && runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -60,13 +103,16 @@ jobs:
             libxdo-dev libssl-dev libdbus-1-dev patchelf
 
       - name: Rust toolchain (rust-toolchain.toml)
+        if: env.CODE == 'true'
         run: |
           rustup toolchain install
           rustc --version
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: env.CODE == 'true'
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.CODE == 'true'
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -75,29 +121,38 @@ jobs:
             ui/package-lock.json
 
       - name: Install npm dependencies
+        if: env.CODE == 'true'
         run: |
           npm ci --ignore-scripts
           npm ci --prefix ui
 
       - name: npm run check
+        if: env.CODE == 'true'
         run: npm run check
 
   deps:
     name: Dependencies
+    needs: changes
     runs-on: ubuntu-latest
+    env:
+      CODE: ${{ needs.changes.outputs.code }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.CODE == 'true'
         with:
           persist-credentials: false
 
       - name: cargo-deny (licenses, advisories, sources)
+        if: env.CODE == 'true'
         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.CODE == 'true'
         with:
           node-version-file: .nvmrc
 
       - name: npm audit
+        if: env.CODE == 'true'
         run: |
           npm audit --omit=dev
           npm audit --omit=dev --prefix ui
