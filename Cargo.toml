@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/soap-core"]
+members = ["crates/soap-core", "crates/project-store"]
 
 [workspace.package]
 version = "1.0.0"
@@ -14,6 +14,8 @@ xmlparser = "0.13"
 url = "2.5"
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
 sha1 = "0.10"
 base64 = "0.22"
 getrandom = "0.2"
