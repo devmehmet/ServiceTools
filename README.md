@@ -10,6 +10,9 @@ YAML and XML files, so it lives happily in Git and diffs cleanly in code review.
 Built with Rust and [Tauri 2](https://tauri.app) and a React/TypeScript UI.
 Available in English and Turkish.
 
+[![CI](https://github.com/devmehmet/ServiceTools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/devmehmet/ServiceTools/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/devmehmet/ServiceTools)](https://github.com/devmehmet/ServiceTools/releases/latest)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#download)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
