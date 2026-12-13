@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/soap-core", "crates/project-store"]
+members = ["crates/soap-core", "crates/project-store", "src-tauri"]
 
 [workspace.package]
 version = "1.0.0"
