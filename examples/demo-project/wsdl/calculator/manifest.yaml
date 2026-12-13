@@ -1,0 +1,3 @@
+root: http://www.dneonline.com/calculator.asmx?WSDL
+files:
+  http://www.dneonline.com/calculator.asmx?WSDL: calculator.asmx.wsdl

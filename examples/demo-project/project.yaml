@@ -1,0 +1,23 @@
+format: 1
+name: ServiceTools demo
+description: Example project with two public SOAP services. Open this folder in ServiceTools.
+variables:
+  a: '12'
+  b: '30'
+  countryCode: TR
+environments:
+- name: TEST
+  variables:
+    countryCode: DE
+  endpoints:
+    CalculatorSoap: http://www.dneonline.com/calculator.asmx
+    CountryInfoServiceSoapBinding: http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso
+- name: PROD
+  variables:
+    countryCode: TR
+  endpoints:
+    CalculatorSoap: http://www.dneonline.com/calculator.asmx
+    CountryInfoServiceSoapBinding: http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso
+services:
+- CountryInfoServiceSoapBinding
+- CalculatorSoap

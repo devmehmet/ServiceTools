@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tem="http://tempuri.org/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <tem:Divide>
+         <tem:intA>10</tem:intA>
+         <tem:intB>0</tem:intB>
+      </tem:Divide>
+   </soapenv:Body>
+</soapenv:Envelope>

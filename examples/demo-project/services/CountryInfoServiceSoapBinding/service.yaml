@@ -1,0 +1,29 @@
+name: CountryInfoServiceSoapBinding
+namespace: http://www.oorsprong.org/websamples.countryinfo
+binding: CountryInfoServiceSoapBinding
+soap_version: '1.1'
+definition: CountryInfoService
+endpoints:
+- http://webservices.oorsprong.org/websamples.countryinfo/CountryInfoService.wso
+operations:
+- name: ListOfContinentsByName
+- name: ListOfContinentsByCode
+- name: ListOfCurrenciesByName
+- name: ListOfCurrenciesByCode
+- name: CurrencyName
+- name: ListOfCountryNamesByCode
+- name: ListOfCountryNamesByName
+- name: ListOfCountryNamesGroupedByContinent
+- name: CountryName
+- name: CountryISOCode
+- name: CapitalCity
+- name: CountryCurrency
+- name: CountryFlag
+- name: CountryIntPhoneCode
+- name: FullCountryInfo
+- name: FullCountryInfoAllCountries
+- name: CountriesUsingCurrency
+- name: ListOfLanguagesByName
+- name: ListOfLanguagesByCode
+- name: LanguageName
+- name: LanguageISOCode
