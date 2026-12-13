@@ -11,7 +11,7 @@ import { showImportReport } from "./components/Reports";
 import { flushWorkspaceSave } from "./workspace";
 import { isSuiteDirty, isSuiteKey, newCase, suiteKey, useSuites } from "./suiteStore";
 
-const t = (k: string, o?: Record<string, unknown>) => i18n.t(k, o);
+const t = (k: string, o: Record<string, unknown> = {}) => i18n.t(k, o);
 const st = () => useStore.getState();
 
 function validateName(v: string) {

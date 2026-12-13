@@ -92,7 +92,7 @@ impl WsSecurity {
             let password = self.password.as_deref().unwrap_or("");
             let nonce = nonce.unwrap_or_else(|| {
                 let mut b = [0u8; 16];
-                let _ = getrandom::getrandom(&mut b);
+                let _ = getrandom::fill(&mut b);
                 b
             });
             let digest = self.password_type == PasswordType::Digest;

@@ -548,8 +548,7 @@
       "element": "Element below soap:Body, namespace-agnostic: LoginResponse/Token, //Token, Items/Item[2]/Id, Header/…",
       "xpath": "XPath 1.0; namespace prefixes are optional: //Item[Price > 10]/Id, count(//Item), //Item[@id='1']",
       "regex": "Searched in the raw body; capture group 1 is taken if present",
-      "header": "Response header name (case-insensitive)",
-      "status": ""
+      "header": "Response header name (case-insensitive)"
     }
   },
   "current": {

@@ -1,5 +1,5 @@
 // Tests for src/assertLang.ts (test conditions as Hurl-style text). Run: npm test (in ui/).
-// Bundles the module with esbuild (comes with Vite), so no test framework is needed.
+// Bundles the module with esbuild, so no test framework is needed.
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 
