@@ -548,8 +548,7 @@
       "element": "soap:Body altındaki element, namespace'ten bağımsız: LoginResponse/Token, //Token, Items/Item[2]/Id, Header/…",
       "xpath": "XPath 1.0; namespace prefix'leri isteğe bağlı: //Item[Price > 10]/Id, count(//Item), //Item[@id='1']",
       "regex": "Ham body içinde aranır; varsa 1. yakalama grubu alınır",
-      "header": "Response header adı (büyük/küçük harf duyarsız)",
-      "status": ""
+      "header": "Response header adı (büyük/küçük harf duyarsız)"
     }
   },
   "current": {
