@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Please remove passwords, tokens and internal host names before posting.
+        Security problems: see SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If possible, attach or link a WSDL or request that shows the problem.
+      placeholder: |
+        1. Add WSDL …
+        2. Open request …
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: ServiceTools version
+      description: Help → About
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Traffic log or error message
+      description: Optional. Copy from the Log panel (Ctrl+L).
+      render: text
