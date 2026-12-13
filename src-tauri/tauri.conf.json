@@ -35,6 +35,7 @@
       "wix": { "language": ["en-US", "tr-TR"] },
       "nsis": { "languages": ["English", "Turkish"], "displayLanguageSelector": true }
     },
-    "linux": { "deb": { "depends": [] } }
+    "linux": { "deb": { "depends": [] } },
+    "macOS": { "signingIdentity": "-" }
   }
 }
